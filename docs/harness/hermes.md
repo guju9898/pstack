@@ -11,7 +11,7 @@ Hermes ignores `disable-model-invocation: true`, so each installed pstack skill 
 | Cursor | Hermes |
 | --- | --- |
 | `Task` | `delegate_task`. One entry in `tasks` per worker, each with `goal`, `context`, and optional `output_schema`. `action: "steer"`, `"stop"`, and `"continue"` drive a running or finished child. |
-| `AskQuestion` | `clarify`, with `questions` as a list. It is absent in `hermes chat -q`, cron, and other unattended runs, so ask in plain text or follow autonomous-run rules. |
+| `AskQuestion` | `clarify`, with `questions` as a list. It is absent in `hermes chat -q`, cron, and other unattended runs, so ask in plain text. |
 | Open a todolist, or copy steps into the todolist tool | `todo_list`, a deferred tool: find it with `tool_search`, load its schema with `tool_describe`, then call it through `tool_call`. It is not in the startup tool list, so a step that says "open a todolist" is skipped unless you go through `tool_search`. |
 | Run another pstack skill (`/name` or "the **name** skill") | `skill_view(name)` for an installed skill, or `read_file` on `<pstack>/skills/<name>/SKILL.md`. Hermes has no slash commands for skills, so when you ask the user to run one, write "use the **name** skill". |
 | `Grep`, `Glob` | `search_files`, with `target: "content"` or `target: "files"`. |
@@ -24,7 +24,7 @@ Hermes ignores `disable-model-invocation: true`, so each installed pstack skill 
 | Cursor | Hermes |
 | --- | --- |
 | `subagent_type: generalPurpose` | Omit. `delegate_task` has one kind of child. Put the role in `goal` and `context`. |
-| `poteto-agent`, `comment-sicko` | Hermes has no agent files. Paste the agent's rules into the child's `context`, and keep the kickoff line that points at `<pstack>/skills/poteto-mode/worker.md`. |
+| `poteto-agent` | Hermes has no agent files. Paste the agent's rules into the child's `context`, and keep the kickoff line that points at `<pstack>/skills/poteto-mode/worker.md`. |
 | `readonly: true` | No such field. Write "do not edit files" in the brief and check `git status` afterward. |
 | `readonly: false` | Default. |
 | `environment: "cloud"` | No cloud agents. Run the worker locally in its own worktree: `hermes -w`, or `git worktree add` before the call and name the path in the brief. |

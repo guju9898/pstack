@@ -62,7 +62,7 @@ Use `candidate` for one or two examples. Use `recurring` after multiple real dis
 
 - Confidence: candidate
 - Skip when: The PR owner explicitly says the issue is a known follow-up, the behavior is not made worse by the current PR, and the comment is not about a high-risk area.
-- Do not skip when: The agent is acting without owner input, the issue is medium/high severity product behavior, or deferring would merge a new regression.
+- Do not skip when: The agent is acting without owner input, the issue is medium/high severity product behavior, or deferring would ship a new regression.
 - Example signal: "I'll worry about that later" or "we'll delete this eventually".
 
 ### Self-withdrawn or explicit false-positive rule comments

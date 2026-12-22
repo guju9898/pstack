@@ -31,7 +31,7 @@ Prefer no new test over a bad test. A bad test is one that mostly tests mocks, e
 - Do not weaken existing assertions unless the expected behavior has genuinely changed and the reason is clear.
 - Keep the regression test focused on the bug. Avoid broad fixture churn or unrelated coverage expansion.
 - If the bug is flaky, make the test deterministic where possible and document the signal being locked down.
-- If the bug exposes a broader class of failures, first land the focused regression path, then consider additional sibling coverage.
+- If the bug exposes a broader class of failures, first add the focused regression path, then consider additional sibling coverage.
 
 ## Final Response
 

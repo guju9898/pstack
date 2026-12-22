@@ -35,10 +35,9 @@ Never copy Cursor's files onto `main` directly. That erases the edits.
 
    Carry only bug fixes. A PR that changes what a skill tells the agent, like a new style rule, belongs upstream at cursor/plugins. Decline it here.
 
-3. Refresh the bundled Comment Sicko prompt, then check that no new Cursor-only instructions arrived:
+3. Check that no new Cursor-only instructions arrived:
 
    ```bash
-   cp agents/comment-sicko.md skills/no-comments/references/comment-sicko.md
    git diff upstream@{1} upstream -- skills | grep -nE '\.cursor/|agent-transcripts|cursor-team-kit|create-skill|Task'
    ```
 
